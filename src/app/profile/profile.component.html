@@ -1,0 +1,56 @@
+<section class="profile">
+  <header class="profile__header">
+    <p class="eyebrow">Reactive forms</p>
+    <h1>Edit user profile</h1>
+    <p>Simple form example for required fields, phone validation, reset, sample data, and submit.</p>
+  </header>
+
+  <form (submit)="$event.preventDefault(); onSubmit()" novalidate>
+    <fieldset class="profile__section">
+      <legend>User Info</legend>
+
+      <div class="form-row">
+        <label for="firstName">First name *</label>
+        <input id="firstName" type="text" [formField]="profileForm.firstName" autocomplete="given-name" />
+      </div>
+      <div class="form-row">
+        <label for="lastName">Last name *</label>
+        <input id="lastName" type="text" [formField]="profileForm.lastName" autocomplete="family-name" />
+      </div>
+
+      <div class="form-row">
+        <label for="phone">Phone</label>
+        <input id="phone" type="tel" [formField]="profileForm.phone" autocomplete="tel" />
+      </div>
+    </fieldset>
+    <input type="text" [formField]="profileForm.address.city">
+    <label>payment method:</label>
+    <div class="row">
+      <input type="radio" [formField]="profileForm.paymentMethod.type" value="card"> card
+      <input type="radio" [formField]="profileForm.paymentMethod.type" value="bank"> bank
+    </div>
+    @if(profileForm.paymentMethod.type().value() === 'card') {
+      <label for="card">Card</label>
+      <input  id="card" placeholder="Card numebr" [formField]="profileForm.paymentMethod.card.cardNumber">
+    }
+    @if(profileForm.paymentMethod.type().value() === 'bank') {
+      <label for="bank">Bank</label>
+      <input   id="bank" placeholder="Account number" [formField]="profileForm.paymentMethod.bank.accountNumber">
+    }
+    <button type="submit">Save Profile</button>
+  </form>
+
+
+  @if (profileModel(); as profile) {
+    <section class="profile__preview">
+      <h3>Saved Profile (preview)</h3>
+      <pre>{{ profile | json }}</pre>
+    </section>
+  }
+  @if (profileService.profileResource.value(); as domainModel) {
+    <section class="profile__preview">
+      <h3>domainModel</h3>
+      <pre>{{ domainModel | json }}</pre>
+    </section>
+  }
+</section>

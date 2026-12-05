@@ -1,34 +1,86 @@
 <section class="products">
-  <h2>Products</h2>
+  <header class="products__header">
+    <div>
+      <p class="eyebrow">Route param + signals</p>
+      <h1>Products demo</h1>
+      <p>
+        Search the list, open another route parameter, and update the selected product without a
+        backend.
+      </p>
+    </div>
 
-  <label for="product-search">Search</label>
-  <input
-    id="product-search"
-    type="search"
-    placeholder="Search products"
-    [value]="search()"
-    (input)="updateSearch(($any($event.target)?.value ?? '').toString())"
-  />
+    <a routerLink="/" class="back-link">Back to home</a>
+  </header>
 
-  <button type="button" (click)="randomDiscount()">Random discount</button>
+  <div class="stats" aria-label="Product statistics">
+    @for (stat of stats(); track stat.label) {
+      <article>
+        <strong>{{ stat.value }}</strong>
+        <span>{{ stat.label }}</span>
+      </article>
+    }
+  </div>
 
-  @if (loading()) {
-    <div role="status">Loading...</div>
-  } @else if (error()) {
-    <div role="alert">{{ error() }}</div>
-  }
+  <div class="products__layout">
+    <aside class="product-list" aria-label="Product list">
+      <label for="product-search">Search products</label>
+      <input
+        id="product-search"
+        type="search"
+        placeholder="Name, category, or id"
+        [value]="search()"
+        (input)="updateSearch(($any($event.target)?.value ?? '').toString())"
+      />
 
-  @if (filteredProducts().length) {
-    <ul>
-      @for (p of filteredProducts(); track p.id ?? p.name) {
-        <li>
-          <b>{{ p.name }}</b> - {{ p.price | currency }}
-        </li>
-      }
-    </ul>
-  } @else if (!loading()) {
-    <p>No products found.</p>
-  }
+      <div class="product-list__items">
+        @for (product of filteredProducts(); track product.id) {
+          <a
+            [routerLink]="['/product', product.id]"
+            class="product-item"
+            [class.is-active]="selectedProduct().id === product.id"
+          >
+            <span>
+              <strong>{{ product.name }}</strong>
+              <small>#{{ product.id }} · {{ product.category }}</small>
+            </span>
+            <b>{{ product.price | currency }}</b>
+          </a>
+        } @empty {
+          <p class="empty">No matching products.</p>
+        }
+      </div>
+    </aside>
 
-  <p>Total: {{ totalPrice() | currency }}</p>
+    @if (selectedProduct(); as product) {
+      <article class="product-detail">
+        <div class="product-detail__top">
+          <span class="category">{{ product.category }}</span>
+          <span class="rating">{{ product.rating }} rating</span>
+        </div>
+
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+
+        <dl class="facts">
+          <div>
+            <dt>Route id</dt>
+            <dd>{{ product.id }}</dd>
+          </div>
+          <div>
+            <dt>Price</dt>
+            <dd>{{ product.price | currency }}</dd>
+          </div>
+          <div>
+            <dt>Stock</dt>
+            <dd>{{ product.stock }} units</dd>
+          </div>
+        </dl>
+
+        <div class="product-detail__actions">
+          <button type="button" (click)="applyDiscount()">Apply 10% discount</button>
+          <button type="button" class="button-secondary" (click)="restockSelected()">Restock +5</button>
+        </div>
+      </article>
+    }
+  </div>
 </section>

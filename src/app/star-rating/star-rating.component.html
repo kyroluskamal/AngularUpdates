@@ -1,0 +1,18 @@
+<div class="star-rating">
+  @for (star of stars; track $index) {
+    <button
+      type="button"
+      class="star-rating__star"
+      [class.star-rating__star--filled]="star"
+      [class.star-rating__star--readonly]="readonly"
+      (click)="onStarClick($index + 1)"
+      (mouseenter)="onStarHover($index + 1)"
+      [attr.aria-label]="'Rate ' + ($index + 1) + ' out of ' + maxStars"
+      [attr.aria-checked]="star"
+      [attr.aria-pressed]="star"
+      [disabled]="readonly">
+      ★
+    </button>
+  }
+  <span class="star-rating__label">{{ rating }} out of {{ maxStars }}</span>
+</div>

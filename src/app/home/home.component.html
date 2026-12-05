@@ -1,0 +1,40 @@
+<section class="hero">
+  <div class="hero__content">
+    <p class="eyebrow">Angular classroom project</p>
+    <h1>Clean examples for routing, forms, and signal state.</h1>
+    <p class="hero__copy">
+      A focused demo app with working pages your students can inspect, edit, and break safely during
+      the session.
+    </p>
+
+    <div class="hero__actions">
+      <a routerLink="/profile" class="button button--primary">Profile form</a>
+      <a routerLink="/product/123" class="button button--secondary">Products demo</a>
+    </div>
+  </div>
+
+  <aside class="summary" aria-label="Project highlights">
+    <div>
+      <strong>3</strong>
+      <span>demo routes</span>
+    </div>
+    <div>
+      <strong>21</strong>
+      <span>Angular version</span>
+    </div>
+    <div>
+      <strong>0</strong>
+      <span>backend dependency</span>
+    </div>
+  </aside>
+</section>
+
+<section class="lesson-grid" aria-label="Demo sections">
+  @for (lesson of lessons; track lesson.title) {
+    <article class="lesson-card">
+      <h2>{{ lesson.title }}</h2>
+      <p>{{ lesson.text }}</p>
+      <a [routerLink]="lesson.link">{{ lesson.action }}</a>
+    </article>
+  }
+</section>
