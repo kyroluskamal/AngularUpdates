@@ -23,14 +23,21 @@
 
   <div class="products__layout">
     <aside class="product-list" aria-label="Product list">
+      @let isIdSearch = /^\d+$/.test(search());
+
       <label for="product-search">Search products</label>
       <input
         id="product-search"
         type="search"
         placeholder="Name, category, or id"
+        [class.is-id]="isIdSearch"
         [value]="search()"
         (input)="updateSearch(($any($event.target)?.value ?? '').toString())"
       />
+
+      @if (isIdSearch) {
+        <p class="search-hint">Searching by product id</p>
+      }
 
       <div class="product-list__items">
         @for (product of filteredProducts(); track product.id) {

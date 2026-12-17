@@ -250,3 +250,16 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+.search-hint {
+  margin: 0;
+  color: #1d5fbf;
+  font-weight: 700;
+}
+
+input.is-id {
+  background: #e6f0ff;
+  border-color: #1d5fbf;
+  box-shadow: 0 0 0 3px rgba(29, 95, 191, 0.2);
+  outline: none;
+}
