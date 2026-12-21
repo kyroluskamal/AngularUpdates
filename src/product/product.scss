@@ -263,3 +263,18 @@ input.is-id {
   box-shadow: 0 0 0 3px rgba(29, 95, 191, 0.2);
   outline: none;
 }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chips button {
+  padding: 0.4rem 0.8rem;
+}
+
+.product-detail .delivery {
+  color: #17665f;
+  font-weight: 800;
+}

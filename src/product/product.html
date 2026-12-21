@@ -39,6 +39,14 @@
         <p class="search-hint">Searching by product id</p>
       }
 
+      <div class="chips">
+        @for (chip of chips(); track chip) {
+          <button type="button" (click)="updateSearch(chip === 'All' ? '' : chip)">{{ chip }}</button>
+        }
+      </div>
+
+      <p class="from">From {{ lowestPrice() | currency }}</p>
+
       <div class="product-list__items">
         @for (product of filteredProducts(); track product.id) {
           <a
@@ -67,6 +75,17 @@
 
         <h2>{{ product.name }}</h2>
         <p>{{ product.description }}</p>
+
+        @switch (product.category) {
+          @case ('Course')
+          @case ('Workshop')
+          @case ('Guide') {
+            <p class="delivery">Online access</p>
+          }
+          @default {
+            <p class="delivery">Ships in 3 days</p>
+          }
+        }
 
         <dl class="facts">
           <div>

@@ -92,6 +92,11 @@ export class ProductComponent {
       .sort((a, b) => a.name.localeCompare(b.name));
   });
 
+  readonly categories = computed(() => [...new Set(this.products().map((p) => p.category))]);
+  readonly prices = computed(() => this.products().map((p) => p.price));
+  readonly chips = computed(() => ['All', ...this.categories()]);
+  readonly lowestPrice = computed(() => Math.min(...this.prices()));
+
   readonly selectedProduct = computed(
     () =>
       this.products().find((product) => product.id === this.routeProductId()) ??
