@@ -47,6 +47,10 @@
 
       <p class="from">From {{ lowestPrice() | currency }}</p>
 
+      @if (products().some((p) => p.stock <= 8)) {
+        <p class="low-stock">Some products are almost sold out</p>
+      }
+
       <div class="product-list__items">
         @for (product of filteredProducts(); track product.id) {
           <a
